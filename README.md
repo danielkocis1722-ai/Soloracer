@@ -1,43 +1,42 @@
-# Soloracer
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/art/dark.png">
+  <img src="./.github/art/light.png" alt="A winding road marked by chevrons in a mountain valley." width="100%">
+</picture>
 
-Soloracer is an offline-first GPS timing and rally-style driving companion for Android and iOS.
+# SoloRacer
 
-## MVP
+Record a route, set checkpoints and time the next run. SoloRacer is a rally timing app for Android and iOS that keeps trails and split times on the phone.
 
-- Create a trail by recording a route with GPS
-- Edit start, finish and checkpoint positions
-- Drive mode with automatic start/finish detection
-- Checkpoint split times
-- Offline-first run storage with SQLite
-- Rally-style voice pace notes
-- Post-run rating and driving-condition notes
-- Cloud sync later, when internet is available
+**Expo SDK 57** · React Native · TypeScript · MapLibre · SQLite
 
-## Tech stack
+### A first run
 
-- Expo SDK 57
-- React Native + TypeScript
-- Expo Router
-- expo-location
-- expo-sqlite
-- expo-speech
-- expo-keep-awake
+1. **Create a trail.** Allow foreground location access and record the route. The first and last points mark the start and finish.
+2. **Set checkpoints.** Open the saved trail and add checkpoints along the recorded line.
+3. **Arm Drive mode.** Choose the trail before setting off. The app watches the GPS position, speaks checkpoint names and records splits.
+4. **Review the result.** Check elapsed time and checkpoint splits. The app also saves average and peak speed.
 
-## First run
+Use a closed course, an authorized private road or another permitted setting. Set up the phone while stationary and leave it alone while driving.
 
-```bash
+### What works offline
+
+[SQLite](src/lib/db.ts) stores trails, points, checkpoints, runs and splits locally. The [map style](src/lib/map.ts) comes from an online service, so an uncached map can be unavailable without a connection.
+
+The [timing code](src/app/drive.tsx) checks the distance to the start and finish using a 25 m radius. GPS accuracy and the interval between samples both affect the result.
+
+### Run locally
+
+Use a [native Expo development build](https://docs.expo.dev/guides/local-app-development/) for MapLibre. With Node.js, npm and an Android development environment ready, run the following.
+
+```sh
 git clone https://github.com/danielkocis1722-ai/Soloracer.git
 cd Soloracer
-npm install
-npx expo start
+npm ci
+npx expo run:android
 ```
 
-For a real device, grant foreground location permission when Drive mode asks for it.
+For iOS, use `npx expo run:ios` on macOS with Xcode. After installing the development build, start Metro with `npm start`. Test location updates on a real device.
 
-## Initial flow
+### Still on the roadmap
 
-`Home -> Create Trail -> Edit Trail -> Drive -> Auto start -> Checkpoints -> Finish -> Results`
-
-## Safety
-
-Soloracer is intended for legal driving environments such as closed courses, private roads, track use, and non-competitive route logging. Do not interact with the phone while driving.
+Editable start and finish positions, richer spoken pace notes, post-run ratings, condition notes and optional cloud sync.
